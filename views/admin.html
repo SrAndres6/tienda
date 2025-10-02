@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel Admin</title>
+  <link rel="stylesheet" href="/styles/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">Panel Admin</div>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="compras.html">Compras</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="reportes.html">Reportes</a>
+      <a id="logoutBtn" href="#">Salir</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h2>Bienvenido, administrador</h2>
+      <p class="small">Usa el menú para navegar entre módulos.</p>
+    </section>
+  </div>
+
+  <script type="module">
+    import { checkAuthAndRedirect, logoutAndRedirect } from "../js/app.js";
+    // verificar que sea admin
+    checkAuthAndRedirect({ adminOnly: true, whenNotAuthRedirect: "index.html" });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      logoutAndRedirect();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Productos - Tienda</title>
+  <link rel="stylesheet" href="../styles/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">Productos</div>
+    <nav>
+      <a href="admin.html">Panel</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="compras.html">Compras</a>
+      <a href="reportes.html">Reportes</a>
+      <a id="logoutBtn" href="#">Salir</a>
+    </nav>
+  </header>
+
+
+  <div class="container">
+    <section class="card" id="adminProductSection">
+      <h3>Agregar / Editar producto (solo administradores)</h3>
+      <form id="productoForm">
+        <input name="nombre" placeholder="Nombre" required />
+        <input name="descripcion" placeholder="Descripción" />
+        <input name="precio" type="number" step="0.01" placeholder="Precio" required />
+        <input name="categoria" placeholder="Categoría" />
+        <input name="stock" type="number" placeholder="Stock" required />
+        <input type="hidden" name="prodId" />
+        <button type="submit">Guardar producto</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Productos disponibles</h3>
+      <label>Filtro stock <= <input id="threshold" type="number" value="5" style="width:70px" /></label>
+      <button id="btnLowStock" class="secondary">Filtrar poco stock</button>
+      <ul id="listaProductos"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="/js/productos.js"></script>
+</body>
+</html>

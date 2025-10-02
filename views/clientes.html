@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Clientes - Tienda</title>
+  <link rel="stylesheet" href="../styles/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">Clientes</div>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="admin.html">Panel</a>
+      <a href="compras.html">Compras</a>
+      <a id="logoutBtn" href="#">Salir</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h3>Registrar cliente</h3>
+      <form id="clienteForm">
+        <input name="nombre" placeholder="Nombre completo" required/>
+        <input name="correo" type="email" placeholder="Correo" required/>
+        <input name="telefono" placeholder="Teléfono"/>
+        <input name="direccion" placeholder="Dirección"/>
+        <input type="hidden" name="clienteId" />
+        <button type="submit">Guardar cliente</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Listado de clientes</h3>
+      <ul id="listaClientes"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="/js/clientes.js"></script>
+</body>
+</html>

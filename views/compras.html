@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Compras - Tienda</title>
+  <link rel="stylesheet" href="../styles/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">Compras</div>
+    <nav>
+      <a href="productos.html">Productos</a>
+      <a href="clientes.html">Clientes</a>
+      <a href="admin.html">Panel</a>
+      <a id="logoutBtn" href="#">Salir</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h3>Registrar compra</h3>
+      <form id="compraForm">
+        <select id="selectCliente" required></select>
+        <select id="selectProducto" required></select>
+        <input id="cantidad" type="number" min="1" value="1" required />
+        <button type="submit">Registrar compra</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Listado de compras</h3>
+      <label>Filtrar por cliente: <select id="filterCliente"><option value="">--Todos--</option></select></label>
+      <ul id="listaCompras"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="/js/compras.js"></script>
+</body>
+</html>

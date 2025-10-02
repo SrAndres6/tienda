@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Usuarios - Tienda</title>
+  <link rel="stylesheet" href="../styles/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">Usuarios</div>
+    <nav>
+      <a href="admin.html">Panel</a>
+      <a href="productos.html">Productos</a>
+      <a href="clientes.html">Clientes</a>
+      <a id="logoutBtn" href="#">Salir</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h3>Registrar usuario (solo documento de 'usuarios')</h3>
+      <p class="small">Nota: crear la cuenta en Authentication requiere consola o Cloud Function. Aquí se crea el documento con rol.</p>
+      <form id="usuarioForm">
+        <input name="nombre" placeholder="Nombre" required />
+        <input name="correo" type="email" placeholder="Correo" required />
+        <select name="rol">
+          <option value="vendedor">Vendedor</option>
+          <option value="administrador">Administrador</option>
+        </select>
+        <button type="submit">Guardar usuario (doc)</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Listado de usuarios (colección 'usuarios')</h3>
+      <ul id="listaUsuarios"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="/js/usuarios.js"></script>
+</body>
+</html>
